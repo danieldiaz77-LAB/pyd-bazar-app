@@ -1,0 +1,1 @@
+# pyd-bazar-app
