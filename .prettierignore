@@ -1,0 +1,11 @@
+pnpm-lock.yaml
+contracts/externos/
+docs/referencias/
+docs/evidencias/versiones.json
+.tools/
+.tmp/
+coverage/
+dist/
+go.sum
+docs/evidencias/govulncheck.txt
+docs/evidencias/trivy-fs.json

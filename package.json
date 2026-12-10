@@ -1,0 +1,32 @@
+{
+  "name": "pyd-bazar-app",
+  "private": true,
+  "packageManager": "pnpm@10.13.1",
+  "engines": {
+    "node": "22.22.0",
+    "pnpm": "10.13.1"
+  },
+  "scripts": {
+    "format": "prettier --check .",
+    "format:write": "prettier --write .",
+    "lint": "oxlint --deny-warnings apps/web/src && node scripts/arquitectura.mjs",
+    "typecheck": "pnpm --dir apps/web typecheck",
+    "test": "pnpm --dir apps/web test",
+    "test:spa": "node scripts/tareas.mjs test-spa",
+    "test:e2e:spa": "node scripts/tareas.mjs e2e-spa",
+    "test:e2e:web": "pnpm --dir apps/web test:e2e",
+    "build": "pnpm --dir apps/web build && node scripts/tareas.mjs build-spa",
+    "verify": "pnpm format && pnpm lint && pnpm typecheck && node scripts/tareas.mjs verify-go && pnpm test && pnpm build",
+    "check:sonar": "node scripts/sonar.mjs",
+    "check:coverage": "node scripts/validar-cobertura.mjs",
+    "dev:web": "pnpm --dir apps/web dev",
+    "dev:web:mock": "pnpm --dir apps/web dev:mock"
+  },
+  "devDependencies": {
+    "oxlint": "catalog:",
+    "prettier": "catalog:",
+    "prettier-plugin-tailwindcss": "catalog:",
+    "lefthook": "catalog:",
+    "typescript": "catalog:"
+  }
+}

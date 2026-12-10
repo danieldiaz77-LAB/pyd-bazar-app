@@ -1,0 +1,13 @@
+name: pyd-bazar-app
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: apps/web/Dockerfile
+    environment:
+      # Gateway que enruta /api a los servicios de los grupos, pyd-compras y pyd-eventos.
+      BACKEND_URL: ${BACKEND_URL:?Completar .env}
+    ports: ['127.0.0.1:${WEB_PORT:?Definir 51N0}:8080']
+    read_only: true
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
