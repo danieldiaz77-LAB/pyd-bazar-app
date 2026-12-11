@@ -20,7 +20,8 @@
     "check:sonar": "node scripts/sonar.mjs",
     "check:coverage": "node scripts/validar-cobertura.mjs",
     "dev:web": "pnpm --dir apps/web dev",
-    "dev:web:mock": "pnpm --dir apps/web dev:mock"
+    "dev:web:mock": "pnpm --dir apps/web dev:mock",
+    "codegen": "pnpm --dir apps/web codegen"
   },
   "devDependencies": {
     "oxlint": "catalog:",

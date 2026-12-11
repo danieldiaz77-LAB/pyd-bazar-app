@@ -62,3 +62,12 @@
 
 1. Daniel hace el primer commit y el push, y revisa la CI (`calidad`, `seguridad` e `imagen`).
 2. SonarCloud, secrets y protección de `main`.
+
+## 2026-12-10: portado del prototipo al App Shell
+
+- **Qué entra:** las 21 pantallas del prototipo sobre el stack del DAS (Tailwind 4, shadcn base-nova, react-router 8, TanStack Query, openapi-fetch y MSW), diseño responsivo (barra inferior en el teléfono, lateral desde tablet) y formato chileno. Sin `localStorage`; el rol sale del login.
+- **Conectado a contratos:** Catálogo (G3, G2 y G8), Nueva venta e Inicio (G9, con `Idempotency-Key`). Las copias fijas están en `contracts/externos/` con su commit y SHA-256; los mocks de MSW (`apps/web/src/mocks/`) siguen esos contratos.
+- **Aún en memoria (datos semilla):** Ventas (lista y detalle), Anular, Cambio, Devolución, Stock, Traslado, Ajuste, Reportes, Usuarios, Compras, Evento, Gastos e Importar. Compras, Evento, Gastos e Importar pasan a los microcomponentes de `pyd-compras` y `pyd-eventos`.
+- **Login y gastos/meta:** no hay contrato publicado de G6 ni de `pyd-eventos`; usan estado local y no se inventó ningún contrato. Lo que falta de cada grupo está en `docs/brechas-contratos.md`.
+- **Estructura:** `features/<nombre>/` (`<nombre>.tsx`, `<nombre>.api.ts`, `use-<nombre>.ts`), `componentes/ui/` (shadcn), `utilidades/` y `compartido/` (piezas visuales comunes; vive fuera de `componentes/` para no chocar con la regla de `scripts/arquitectura.mjs`).
+- **Para revisar con Daniel:** `sonar.exclusions` apunta a `components/ui/**` pero la carpeta es `componentes/ui/**`; `docs/versiones.md` no lista las dependencias nuevas (shadcn, lucide-react, clsx, class-variance-authority, tailwind-merge, tw-animate-css, @fontsource-variable/inter, jsdom y Testing Library).
