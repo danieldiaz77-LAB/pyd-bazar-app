@@ -20,10 +20,10 @@ catalog:
   'react': '19.2.8'
   'react-dom': '19.2.8'
   'react-hook-form': '7.83.0'
-  'react-router': '8.3.0'
+  'react-router': '8.5.1'
   'tailwindcss': '4.3.3'
   'typescript': '6.0.3'
-  'vite': '8.1.6'
+  'vite': '8.1.7'
   'vitest': '4.1.12'
 
 # Conservar las versiones transitivas de la plantilla: compatibles con Node 22.22.0.
@@ -43,3 +43,5 @@ overrides:
   'tldts-core': '7.4.20'
   'tldts': '7.4.19'
   'undici-types': '6.21.0'
+  # Seguridad: GHSA-2xrw-5p2q-h55j (HIGH); llega por openapi-typescript. Ver docs/versiones.md.
+  'js-yaml': '4.3.3'
