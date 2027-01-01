@@ -62,3 +62,29 @@
 
 1. Daniel hace el primer commit y el push, y revisa la CI (`calidad`, `seguridad` e `imagen`).
 2. SonarCloud, secrets y protección de `main`.
+
+## 2026-12-31: Go 1.26.12, Vite 8.1.7, react-router 8.5.1 y js-yaml 4.3.3
+
+- **Rama:** `chore/go-1.26.12-vite-8.1.7`. **Base:** `origin/main` en `746e264`. **Responsable:** Daniel.
+- **Motivo:** los mismos cambios del PR #26 de pyd-compras. Go 1.26.12 corrige fallas de seguridad en `mime`, `mime/multipart` y `net/http`; Vite 8.1.7 corrige GHSA-p4f5-76q4-ffq7 (CRITICAL).
+- **react-router:** pasa de 8.3.0 a 8.5.1, la primera versión sin avisos altos ni críticos (la 8.5.0 todavía tiene GHSA-2rq8-3rm6-2w8f y GHSA-qhgm-jj2j-75wj). Solo está en el catalog: `apps/web` no la usa todavía, así que no aparece en el lockfile y `pnpm audit` no la revisa.
+- **js-yaml:** override a 4.3.3 en `pnpm-workspace.yaml` por GHSA-2xrw-5p2q-h55j (HIGH, publicado el 30/12/2026). Llega por `openapi-typescript` > `@redocly/openapi-core`. No estaba en el PR #26 de pyd-compras.
+- **Qué cambió:** toolchain de Go, `go-version` del CI (2 jobs), imagen `golang` de build de `apps/web/Dockerfile` (ahora `alpine3.24`), `scripts/entorno-local.ps1`, Vite y react-router en el catalog, el lockfile (el del PR #26 más el override de js-yaml), `docs/versiones.md`, la copia del DAS con versiones actualizadas y la guía de herramientas de Windows del README.
+- **Sin cambios:** código del spa-server y del frontend, imagen final (distroless) y umbrales del pipeline.
+
+### Verificación (Windows, PowerShell 5.1)
+
+| Comando                                                                                   | Resultado                                                                                  |
+| :---------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------- |
+| SHA-256 de `go1.26.12.windows-amd64.zip` en el README                                     | Igual al publicado en go.dev                                                               |
+| Digest de `golang:1.26.12-alpine3.24` en Docker Hub                                       | Igual al del Dockerfile                                                                    |
+| `pnpm install --frozen-lockfile`                                                          | exit 0                                                                                     |
+| `pnpm audit --audit-level high`                                                           | exit 0, sin vulnerabilidades conocidas. Antes del override daba exit 1 por `js-yaml` 4.3.2 |
+| `pnpm audit` con react-router como dependencia, en una copia temporal con `js-yaml` 4.3.3 | 8.3.0: 3 altas; 8.5.0: 2 altas; 8.5.1 y 8.5.3: sin vulnerabilidades conocidas              |
+| `actionlint .github/workflows/ci.yml`                                                     | exit 0                                                                                     |
+| `pnpm verify`                                                                             | exit 0                                                                                     |
+| Build de la imagen, Trivy y e2e del spa-server                                            | No ejecutados en local (Docker Desktop apagado; el e2e exige Linux). Los confirma la CI    |
+
+### Siguiente paso
+
+1. Daniel hace commit, push y el PR, y revisa la CI.
